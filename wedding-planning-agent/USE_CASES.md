@@ -2,6 +2,33 @@
 
 All examples are fictional. Run commands from the wedding-planning-agent directory after configuring private data.json. Replace sample dates and guest IDs with verified local values.
 
+## X. Follow up on an RSVP
+
+```bash
+python3 wedding_agent.py draft guest-001 --kind rsvp
+```
+
+After you add the guest’s international phone number to private data, use `python3 wedding_agent.py whatsapp guest-001 --kind rsvp` to open the draft in WhatsApp. Verify the recipient and text before sending.
+
+## Y. Track a photographer deadline
+
+Replace the fictional date with the deadline agreed with the photographer.
+
+```bash
+python3 closure.py add --title "Review wedding album" --due 2027-01-15 --owner Me
+python3 closure.py reminders --days 7
+```
+
+## Z. Run a daily reminder review
+
+```bash
+python3 closure.py reminders --days 7
+```
+
+Schedule this command with the instructions in [Closure setup](CLOSURE_SETUP.md). Verify delivery to your private notification destination. For an optional WhatsApp handoff, use `python3 closure.py instinct-reminders --days 7` and review the draft before sending.
+
+## More examples
+
 | If you want to... | Use this | Result |
 |---|---|---|
 | Remember a photographer deadline | python3 closure.py add --title "Review wedding album" --due 2027-01-15 --owner Me | Saves a local task |

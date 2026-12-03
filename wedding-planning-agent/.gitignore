@@ -1,5 +1,6 @@
 # Do not commit actual wedding data or credentials
 data.json
+data.json.tmp*
 .env
 .env.*
 !.env.example
