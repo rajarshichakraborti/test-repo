@@ -2,6 +2,8 @@
 """Private local wedding closure reminders; no automatic messaging."""
 import argparse
 from datetime import date, timedelta
+from tempfile import NamedTemporaryFile
+from pathlib import Path
 from wedding_agent import load_data, open_instinct, ROOT
 import json
 
@@ -35,10 +37,16 @@ def main():
             p.error("--title and --due YYYY-MM-DD required")
         date.fromisoformat(a.due)
         data.setdefault("tasks", []).append(dict(title=a.title, due=a.due, owner=a.owner, status="open"))
-        tmp = ROOT / "data.json.tmp"
-        with tmp.open("x", encoding="utf-8") as f:
-            json.dump(data, f, indent=2, ensure_ascii=False)
-        tmp.replace(ROOT / "data.json")
+        file = NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=ROOT, prefix="data.json.tmp-", delete=False
+        )
+        tmp = Path(file.name)
+        try:
+            with file:
+                json.dump(data, file, indent=2, ensure_ascii=False)
+            tmp.replace(ROOT / "data.json")
+        finally:
+            tmp.unlink(missing_ok=True)
         print("Task saved locally.")
         return
     rows = list(reminders(data, a.days))
