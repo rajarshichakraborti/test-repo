@@ -11,12 +11,16 @@ Requires Python 3.10+ and no extra Python packages.
 ```bash
 git clone https://github.com/rajarshichakraborti/test-repo.git
 cd test-repo/wedding-planning-agent
-cp data.example.json data.json
 python3 wedding_agent.py summary
+python3 wedding_agent.py draft guest-001 --kind rsvp
 python3 wedding_agent.py dashboard
 ```
 
-On Windows, use `copy data.example.json data.json` and `python` instead of `python3` if needed. The dashboard opens at `http://127.0.0.1:8765`, accessible only on your own computer.
+On Windows, use `python` instead of `python3` if needed. To add your own records or run closure commands, follow [Closure setup](CLOSURE_SETUP.md) to create a private `data.json`. Preserve your existing file when updating.
+
+See [Practical use cases](USE_CASES.md) for copy-ready examples and the [Operations playbook](OPERATIONS.md) for the private event and closure handover.
+
+The dashboard opens at `http://127.0.0.1:8765`, accessible only on your own computer.
 
 ## Commands
 
