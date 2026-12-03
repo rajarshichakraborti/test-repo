@@ -22,6 +22,17 @@ Prioritize safety, access issues, vendor blockers and time-sensitive guest reque
 
 Before each operational review, reconcile the latest authorized guest master, accommodation tracker, catering plan, vendor confirmations and payment evidence. Record source update times and unresolved discrepancies. This is a manual workflow specification, not an implemented Google Drive or email synchronization feature.
 
+## Private handover
+
+Record event, item, source, last verified time, owner, due date, status and next action in your private tracker. Review these items together before handover.
+
+- Per-event RSVP counts, late additions or declines, access and arrival instructions, accommodation and transport.
+- Catering guarantee, dietary requests, buffet labels, counter layout, decorator coordination and bar staffing.
+- Photography and video milestones, delivery-linked balances, outstanding invoices, missing receipts and reimbursements.
+- Gifts purchased, remaining gifts, thank-you messages and borrowed items to return.
+
+When the hosts are on stage, route urgent access, safety and vendor blockers to the designated operations owner. Include the event, issue, latest verified status, next action and decision deadline. Keep routine items in the queue for the next review. Reuse the existing issue entry when the same blocker recurs. During closure, reconcile open items against private records and add verified deadlines with `closure.py add`.
+
 ## Deployment verification
 
 Distinguish committed code, successful CI and actual deployment. Report a deployment only with provider or environment evidence; include commit, timestamp, status and URL when available. A localhost dashboard is not a cloud deployment.
